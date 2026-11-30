@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisar professores</title>
+</head>
+<body>
+    <h1>Pesquisar professores</h1>
+    <form method="get">
+        <input type="text" name="nome" placeholder="Digite o nome do professor" value="{{ nome }}">
+        <button type="submit">Pesquisar</button>
+    </form>
+
+    {% if professores %}
+        <h2>Resultados da pesquisa:</h2>
+        <ul>
+            {% for professor in professores %}
+                <li>{{ professor.nome }} - {{ professor.matricula }}</li>
+            {% endfor %}
+        </ul>
+    {% elif nome %}
+        <p>Nenhum professor encontrado.</p>
+    {% endif %}
+</body>
+</html>

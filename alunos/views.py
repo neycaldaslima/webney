@@ -1,7 +1,4 @@
-import email
-
-from django.http import request
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from .models import Aluno
 
 
@@ -27,9 +24,41 @@ def cadastrar(request):
         email = request.POST['email']
         telefone = request.POST['telefone']
         endereco = request.POST['endereco']
+        
         aluno = Aluno(cpf=cpf, matricula=matricula, nome=nome, idade=idade, email=email, telefone=telefone, endereco=endereco)
         aluno.save()
         return redirect('listar_alunos')
     return render(request, 'alunos/cadastrar.html') 
+
+def pesquisar(request):
+    nome = request.GET.get('nome', '')
+    alunos = Aluno.objects.filter(nome__icontains=nome)
+    return render(request, 'alunos/pesquisar.html', {
+        'alunos': alunos,
+        'nome': nome,
+    })
+
+def atualizar(request, cpf):
+    aluno = get_object_or_404(Aluno, cpf=cpf)
+    if request.method == 'POST':
+        aluno.matricula = request.POST['matricula']
+        aluno.nome = request.POST['nome']
+        aluno.idade = request.POST.get('idade') or None
+        aluno.email = request.POST['email']
+        aluno.telefone = request.POST['telefone']
+        aluno.endereco = request.POST['endereco']
+        aluno.save()
+        return redirect('pesquisar_alunos')
+    return render(request, 'alunos/atualizar.html', {'aluno': aluno})
+
+
+def excluir(request, cpf):
+    aluno = get_object_or_404(Aluno, cpf=cpf)
+    if request.method == 'POST':
+        aluno.delete()
+        return redirect('pesquisar_alunos')
+    return render(request, 'alunos/excluir.html', {'aluno': aluno})
+
+
 
 # Create your views here.

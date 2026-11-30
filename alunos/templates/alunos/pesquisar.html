@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisar alunos</title>
+</head>
+<body>
+    <h1>Pesquisar Alunos</h1>
+    <form method="get">
+        <input type="text" name="nome" value="{{ nome }}" placeholder="Digite o nome do aluno">
+        <button type="submit">Pesquisar</button>
+    </form>
+
+    <h2>Resultados da pesquisa:</h2>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>CPF</th>
+                <th>Matrícula</th>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Idade</th>
+                <th>Endereço</th>                
+                <th>cnh</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for aluno in alunos %}
+            <tr>
+                <td>{{ aluno.cpf }}</td>
+                <td>{{ aluno.matricula }}</td>
+                <td>{{ aluno.nome }}</td>
+                <td>{{ aluno.email }}</td>
+                <td>{{ aluno.idade }}</td>
+                <td>{{ aluno.endereco }}</td>
+                <td>{{ aluno.cnh }}</td>
+                <td>
+                    <a href="{% url 'atualizar' aluno.cpf %}">Editar</a>
+                    |
+                    <a href="{% url 'excluir_aluno' aluno.cpf %}">Excluir</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">Nenhum aluno encontrado.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

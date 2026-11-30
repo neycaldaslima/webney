@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excluir aluno</title>
+</head>
+<body>
+    <h1>Confirmar exclusão</h1>
+    <p>Deseja excluir o aluno <strong>{{ aluno.nome }}</strong>?</p>
+    <p>CPF: {{ aluno.cpf }}</p>
+    <p>Matrícula: {{ aluno.matricula }}</p>
+    <p>Idade: {{ aluno.idade|default:"Não informada" }}</p>
+    <p>Email: {{ aluno.email }}</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit">Confirmar exclusão</button>
+
+        <a href="{% url 'pesquisar_alunos' %}">
+            Cancelar
+        </a>
+    </form>
+</body>
+</html>
