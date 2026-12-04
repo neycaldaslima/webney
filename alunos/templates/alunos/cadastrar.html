@@ -1,30 +1,73 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cadastrar Aluno</title>
-<link rel="stylesheet" href="{% static 'alunos/style.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Aluno</title>
+    <link rel="stylesheet" href="{% static 'alunos/style.css' %}">
 </head>
+
 <body>
-    <div class="container">
-        <h1>Formulario de cadastro de alunos</h1>
-        {% if erro %}
-            <p class="error" role="alert">{{ erro }}</p>
-        {% endif %}
-        <form method="POST">
-        {% csrf_token %}
-            <input type="text" name="cpf" placeholder="CPF do aluno" required>
-            <input type="text" name="matricula" placeholder="Matrícula do aluno" required>
-            <input type="text" name="nome" placeholder="Nome do aluno" required>
-            <input type="number" name="idade" placeholder="Idade do aluno">
-            <input type="email" name="email" placeholder="Email do aluno">
-            <input type="text" name="telefone" placeholder="Telefone do aluno">
-            <input type="text" name="endereco" placeholder="Endereço do aluno">
-            <input type="submit" value="Cadastrar">
-            
-        </form>
-    </div>
+
+    <header class="titulo">
+        <h1>Sistema de Gerenciamento Escolar</h1>
+    </header>
+
+    <aside class="menu esquerdo">
+        <nav class="menu">
+            <h2>Menu</h2>
+            <ul>
+                <li><a href="{% url 'listar_alunos' %}">Listar Alunos</a></li>
+                <li><a href="{% url 'cadastrar_alunos' %}">Cadastrar Aluno</a></li>
+                <li><a href="{% url 'pesquisar_alunos' %}">Pesquisar Aluno</a></li>
+                <li><a href="{% url 'cadastrar_livros' %}">Cadastrar Livros</a></li>
+                <li><a href="{% url 'listar_livros' %}">Listar Livros</a></li>
+                <li><a href="{% url 'pesquisar_livros' %}">Pesquisar Livros</a></li>
+                <li><a href="{% url 'cadastrar_professores' %}">Cadastrar Professor</a></li>
+                <li><a href="{% url 'listar_professores' %}">Listar Professores</a></li>
+                <li><a href="{% url 'pesquisar_professores' %}">Pesquisar Professores</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="container_centro">
+        <div class="container">
+
+            <h1>Formulário de Cadastro de Alunos</h1>
+
+            {% if erro %}
+            <p class="message error" role="alert">{{ erro }}</p>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <input type="text" name="cpf" placeholder="CPF do aluno" required>
+
+                <input type="text" name="matricula" placeholder="Matrícula do aluno" required>
+
+                <input type="text" name="nome" placeholder="Nome do aluno" required>
+
+                <input type="number" name="idade" placeholder="Idade do aluno">
+
+                <input type="email" name="email" placeholder="Email do aluno">
+
+                <input type="text" name="telefone" placeholder="Telefone do aluno">
+
+                <input type="text" name="endereco" placeholder="Endereço do aluno">
+
+                <input type="submit" value="Cadastrar">
+
+            </form>
+        </div>
+    </main>
+
+    <footer class="rodape">
+        <p>&copy; 2026 Sistema de Gerenciamento Escolar. Ney Aldrin.</p>
+    </footer>
+
 </body>
+
 </html>
