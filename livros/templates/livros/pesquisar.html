@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisar livros</title>
+    <link rel="stylesheet" href="{% static 'alunos/style.css' %}">
+</head>
+<body>
+    <h1>Pesquisar livros</h1>
+    <nav>
+        <a href="{% url 'cadastrar_livros' %}">Cadastrar livro</a>
+        <a href="{% url 'listar_livros' %}">Listar livros</a>
+        <a class="back-to-menu" href="{% url 'cadastrar_alunos' %}">Voltar ao menu principal</a>
+    </nav>
+    <form method="get">
+        <label for="titulo">Título do livro</label>
+        <input id="titulo" type="search" name="titulo" value="{{ titulo }}">
+        <button type="submit">Pesquisar</button>
+    </form>
+    <ul>
+        {% for livro in livros %}
+            <li>
+                {{ livro.titulo }} — {{ livro.autor }}
+                ({{ livro.ano_publicacao }}, ISBN {{ livro.isbn }})
+            </li>
+        {% empty %}
+            <li>Nenhum livro encontrado.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

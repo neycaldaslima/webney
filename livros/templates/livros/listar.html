@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livros cadastrados</title>
+    <link rel="stylesheet" href="{% static 'alunos/style.css' %}">
+</head>
+<body>
+    <main class="container_centro">
+        <section class="container">
+            <h1>Livros cadastrados</h1>
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="message {{ message.tags }}" role="status">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+            <nav class="page-actions" aria-label="Ações de livros">
+                <a class="action-button" href="{% url 'cadastrar_livros' %}">Cadastrar livro</a>
+                <a class="action-button" href="{% url 'pesquisar_livros' %}">Pesquisar livros</a>
+                <a class="action-button back-to-menu" href="{% url 'cadastrar_alunos' %}">Voltar ao menu principal</a>
+            </nav>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Título</th>
+                            <th scope="col">Autor</th>
+                            <th scope="col">Editora</th>
+                            <th scope="col">Ano de publicação</th>
+                            <th scope="col">ISBN</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for livro in livros %}
+                            <tr>
+                                <td>{{ livro.titulo }}</td>
+                                <td>{{ livro.autor }}</td>
+                                <td>{{ livro.editora|default:"—" }}</td>
+                                <td>{{ livro.ano_publicacao }}</td>
+                                <td>{{ livro.isbn }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="5">Nenhum livro cadastrado.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

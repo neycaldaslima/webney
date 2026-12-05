@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excluir professor</title>
+    <link rel="stylesheet" href="{% static 'alunos/style.css' %}">
+</head>
+<body>
+    <h1>Confirmar exclusão</h1>
+    <p>Deseja excluir o professor {{ professor.nome }}?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Excluir</button>
+    </form>
+    <a href="{% url 'pesquisar_professores' %}">Cancelar</a>
+    <a class="back-to-menu" href="{% url 'cadastrar_alunos' %}">Voltar ao menu principal</a>
+</body>
+</html>

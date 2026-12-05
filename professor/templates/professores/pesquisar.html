@@ -1,26 +1,70 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pesquisar professores</title>
+    <link rel="stylesheet" href="{% static 'alunos/style.css' %}">
 </head>
 <body>
-    <h1>Pesquisar professores</h1>
-    <form method="get">
-        <input type="text" name="nome" placeholder="Digite o nome do professor" value="{{ nome }}">
-        <button type="submit">Pesquisar</button>
-    </form>
+    <main class="container_centro">
+        <section class="container">
+            <h1>Pesquisar professores</h1>
+            <form method="get">
+                <input
+                    type="search"
+                    name="nome"
+                    placeholder="Digite o nome do professor"
+                    value="{{ nome }}"
+                >
+                <button type="submit">Pesquisar</button>
+            </form>
 
-    {% if professores %}
-        <h2>Resultados da pesquisa:</h2>
-        <ul>
-            {% for professor in professores %}
-                <li>{{ professor.nome }} - {{ professor.matricula }}</li>
-            {% endfor %}
-        </ul>
-    {% elif nome %}
-        <p>Nenhum professor encontrado.</p>
-    {% endif %}
+            <h2>Resultados da pesquisa</h2>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">CPF</th>
+                            <th scope="col">Matrícula</th>
+                            <th scope="col">Nome</th>
+                            <th scope="col">Idade</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Telefone</th>
+                            <th scope="col">Endereço</th>
+                            <th scope="col">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for professor in professores %}
+                            <tr>
+                                <td>{{ professor.cpf }}</td>
+                                <td>{{ professor.matricula }}</td>
+                                <td>{{ professor.nome }}</td>
+                                <td>{{ professor.idade|default:"—" }}</td>
+                                <td>{{ professor.email }}</td>
+                                <td>{{ professor.telefone }}</td>
+                                <td>{{ professor.endereco }}</td>
+                                <td>
+                                    <a href="{% url 'atualizar_professor' professor.cpf %}">Editar</a>
+                                    <a href="{% url 'excluir_professor' professor.cpf %}">Excluir</a>
+                                </td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="8" class="empty-state">Nenhum professor encontrado.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <nav class="page-actions" aria-label="Ações de professores">
+                <a class="action-button" href="{% url 'cadastrar_professores' %}">Cadastrar professor</a>
+                <a class="action-button" href="{% url 'listar_professores' %}">Listar professores</a>
+                <a class="action-button back-to-menu" href="{% url 'cadastrar_alunos' %}">Voltar ao menu principal</a>
+            </nav>
+        </section>
+    </main>
 </body>
 </html>

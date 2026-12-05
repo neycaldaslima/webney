@@ -1,12 +1,20 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pesquisar alunos</title>
+    <link rel="stylesheet" href="{% static 'alunos/style.css' %}">
 </head>
 <body>
     <h1>Pesquisar Alunos</h1>
+    <a href="{% url 'listar_alunos' %}">Voltar</a>
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message {{ message.tags }}" role="status">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
     <form method="get">
         <input type="text" name="nome" value="{{ nome }}" placeholder="Digite o nome do aluno">
         <button type="submit">Pesquisar</button>

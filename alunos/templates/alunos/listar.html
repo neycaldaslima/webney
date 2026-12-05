@@ -8,6 +8,16 @@
     <link rel="stylesheet" href="{% static 'alunos/style.css' %}">
 </head>
 <body>
+    <aside class="menu esquerdo">
+        <nav class="menu">
+            <h2>Menu</h2>
+            <ul>
+                <li><a href="{% url 'listar_alunos' %}">Listar Alunos</a></li>
+                <li><a href="{% url 'cadastrar_alunos' %}">Cadastrar Aluno</a></li>
+                <li><a href="{% url 'pesquisar_alunos' %}">Pesquisar Aluno</a></li>
+            </ul>
+        </nav>
+    </aside>
     <main class="container">
         <h1>Alunos cadastrados</h1>
         <ul>

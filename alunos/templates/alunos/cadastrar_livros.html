@@ -1,0 +1,68 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Livros</title>
+    <link rel="stylesheet" href="{% static 'alunos/style.css' %}">
+</head>
+<body>
+    <header class="titulo">
+        <h1>Sistema de Gerenciamento Escolar</h1>
+    </header>
+
+    <aside class="menu esquerdo">
+        <nav class="menu">
+            <h2>Menu</h2>
+            <ul>
+                <li><a href="{% url 'listar_alunos' %}">Listar Alunos</a></li>
+                <li><a href="{% url 'cadastrar_alunos' %}">Cadastrar Aluno</a></li>
+                <li><a href="{% url 'pesquisar_alunos' %}">Pesquisar Aluno</a></li>
+                <li><a href="{% url 'cadastrar_livros' %}">Cadastrar Livros</a></li>
+                <li><a href="{% url 'listar_livros' %}">Listar Livros</a></li>
+                <li><a href="{% url 'pesquisar_livros' %}">Pesquisar Livros</a></li>
+                <li><a href="{% url 'cadastrar_professores' %}">Cadastrar Professor</a></li>
+                <li><a href="{% url 'listar_professores' %}">Listar Professores</a></li>
+                <li><a href="{% url 'pesquisar_professores' %}">Pesquisar Professores</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="container_centro">
+        <div class="container">
+            <h1>Cadastro de Livros</h1>
+
+            {% if erro %}
+                <p class="message error" role="alert">{{ erro }}</p>
+            {% endif %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="message {{ message.tags }}" role="status">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                <input type="text" name="titulo"
+                    placeholder="Título do livro" required>
+                <input type="text" name="autor"
+                    placeholder="Nome do autor" required>
+                <input type="text" name="editora"
+                    placeholder="Editora">
+                <input type="number" name="ano_publicacao"
+                    placeholder="Ano de publicação" required>
+                <input type="text" name="isbn"
+                    placeholder="ISBN" maxlength="13" required>
+                <input type="submit" value="Cadastrar Livro">
+            </form>
+            <a class="back-to-menu" href="{% url 'cadastrar_alunos' %}">Voltar ao menu principal</a>
+        </div>
+    </main>
+
+    <footer class="rodape">
+        <p>&copy; 2026 Sistema de Gerenciamento Escolar. Ney Aldrin.</p>
+    </footer>
+</body>
+</html>

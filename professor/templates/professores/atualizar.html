@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atualizar professor</title>
+    <link rel="stylesheet" href="{% static 'alunos/style.css' %}">
+</head>
+<body>
+    <h1>Atualizar professor</h1>
+    {% if erro %}
+        <p class="message error" role="alert">{{ erro }}</p>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <p>CPF: {{ professor.cpf }}</p>
+        <input type="text" name="matricula" value="{{ professor.matricula }}" placeholder="Matrícula" required>
+        <input type="text" name="nome" value="{{ professor.nome }}" placeholder="Nome" required>
+        <input type="number" name="idade" value="{{ professor.idade|default_if_none:'' }}" placeholder="Idade">
+        <input type="email" name="email" value="{{ professor.email }}" placeholder="Email" required>
+        <input type="text" name="telefone" value="{{ professor.telefone }}" placeholder="Telefone" required>
+        <input type="text" name="endereco" value="{{ professor.endereco }}" placeholder="Endereço" required>
+        <button type="submit">Salvar alterações</button>
+    </form>
+    <a href="{% url 'pesquisar_professores' %}">Voltar</a>
+    <a class="back-to-menu" href="{% url 'cadastrar_alunos' %}">Voltar ao menu principal</a>
+</body>
+</html>
