@@ -7,7 +7,7 @@ from livros.views import (
 )
 
 urlpatterns = [
-    path("", views.listar_alunos, name="home"),
+    path("", views.cadastrar, name="home"),
     path("cadastrar/", views.cadastrar, name="cadastrar_alunos"),
     path("listar/", views.listar_alunos, name="listar_alunos"),
     path("pesquisar/", views.pesquisar, name="pesquisar_alunos"),
